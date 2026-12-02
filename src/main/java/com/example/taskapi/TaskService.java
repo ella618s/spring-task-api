@@ -14,31 +14,31 @@ public class TaskService {
         this.repository = repository;
     }
 
-    public List<Task> findAll() {
-        return repository.findAll();
+    public List<Task> findAll(Long ownerId) {
+        return repository.findByOwnerId(ownerId);
     }
 
-    public Optional<Task> findById(Long id) {
-        return repository.findById(id);
+    public Optional<Task> findById(Long id, Long ownerId) {
+        return repository.findByIdAndOwnerId(id, ownerId);
     }
 
-    public Task create(Task task) {
+    public Task create(Task task, Long ownerId) {
+        task.setOwnerId(ownerId);
         return repository.save(task);
     }
 
-    public Optional<Task> update(Long id, Task input) {
-        return repository.findById(id).map(task -> {
+    public Optional<Task> update(Long id, Task input, Long ownerId) {
+        return repository.findByIdAndOwnerId(id, ownerId).map(task -> {
             task.setTitle(input.getTitle());
             task.setDone(input.isDone());
             return repository.save(task);
         });
     }
 
-    public boolean delete(Long id) {
-        if (!repository.existsById(id)) {
-            return false;
-        }
-        repository.deleteById(id);
-        return true;
+    public boolean delete(Long id, Long ownerId) {
+        return repository.findByIdAndOwnerId(id, ownerId).map(task -> {
+            repository.delete(task);
+            return true;
+        }).orElse(false);
     }
 }

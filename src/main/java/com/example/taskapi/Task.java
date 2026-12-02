@@ -20,4 +20,7 @@ public class Task {
     private String title;
 
     private boolean done;
+
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    private Long ownerId;
 }
