@@ -19,7 +19,7 @@ public class JwtService {
     private final SecretKey key = Keys.hmacShaKeyFor(
             System.getenv().getOrDefault("JWT_SECRET",
                     "change-this-to-a-long-random-secret-key-123456").getBytes(StandardCharsets.UTF_8));
-    
+
     public String generateToken(Long userId, String username) {
         Date now = new Date();
         return Jwts.builder()
