@@ -39,6 +39,8 @@ com.example.taskapi
 ## 如何執行
 
 需要：JDK 21 以上、Docker。
+# 執行測試（使用記憶體資料庫，不影響本機 PostgreSQL）
+./mvnw test
 
 ```bash
 # 1. 啟動資料庫（對外埠 5433）
@@ -111,7 +113,7 @@ curl http://localhost:8080/tasks -H "Authorization: Bearer <token>"
 
 - [x] Spring Security + JWT 認證
 - [x] 使用者只能存取自己的任務
-- [ ] 單元測試與整合測試（JUnit、MockMvc）
+- [x] 單元測試與整合測試（JUnit、MockMvc）
 - [ ] Redis 快取
 - [ ] GitHub Actions 自動測試
 - [ ] 專案整體 Docker 化
